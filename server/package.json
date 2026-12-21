@@ -1,0 +1,30 @@
+{
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "src/index.js",
+  "name": "secureauth-server",
+  "private": true,
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "test:db": "node scripts/test-db-connection.js",
+    "test:smoke": "node scripts/smoke-test.js",
+    "test:vulnerable": "node scripts/test-vulnerable.js",
+    "dev:demo": "node scripts/dev-demo.js"
+  },
+  "type": "module",
+  "version": "0.1.0",
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.6"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^12.1.0"
+  }
+}

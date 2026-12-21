@@ -1,0 +1,24 @@
+{
+  "description": "SecureAuth — Comparative Authentication Security System",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "secureauth",
+  "private": true,
+  "scripts": {
+    "build": "npm run build --prefix client",
+    "dev": "concurrently -n server,client -c yellow,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "dev:client": "npm run dev --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "test:db": "npm run test:db --prefix server",
+    "test:smoke": "npm run test:smoke --prefix server",
+    "test:vulnerable": "npm run test:vulnerable --prefix server",
+    "dev:demo": "concurrently -n server,client -c yellow,cyan \"npm run dev:demo --prefix server\" \"npm run dev --prefix client\""
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
