@@ -275,6 +275,36 @@ Part 1 cannot affect Part 2.
 Part 2 endpoints (`/api/secure/...`) will be documented here when Part 2 is
 complete.
 
+## Attack demonstrations
+
+Showing the weakness is not enough — `security-tests/` contains two working
+attack demos against Part 1, so the hacking can be performed live.
+Local machine and test accounts only; the scripts refuse any other target.
+
+**Demo 1 — password guessing.** With the server running and a test account
+registered with a weak password:
+
+```bash
+node security-tests/brute-force.js victim@test.local
+```
+
+It tries common passwords against the login API. Because Part 1 has no rate
+limiting or lockout, nothing stops it. Verified: password `123456` found in
+23 attempts (0.3s).
+
+**Demo 2 — cracking the leaked hash.** Copy a `passwordHash` from Compass
+(`secureauth` → `vulnerable_users`) and run:
+
+```bash
+node security-tests/md5-crack.js e10adc3949ba59abbe56e057f20f883e
+```
+
+Verified: `CRACKED: "123456"` in 3 ms, because MD5 is unsalted and fast.
+
+Both demos will be run again against Part 2, where rate limiting, lockout,
+and Argon2id are expected to stop them. See
+[security-tests/README.md](security-tests/README.md).
+
 ## Tests
 
 ```bash
